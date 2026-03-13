@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>赛博修行 - 电子木鱼</title>
+    <style>
+        /* 1. 视觉风格：深色背景 + 霓虹粉 */
+        body {
+            margin: 0;
+            background-color: #0d0d0d; /* 极简黑 */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", sans-serif;
+            user-select: none; /* 防止频繁点击选中文字 */
+        }
+
+        /* 2. 木鱼样式 */
+        #muyu {
+            width: 240px;
+            cursor: pointer;
+            transition: transform 0.05s; /* 点击反馈要快 */
+            filter: drop-shadow(0 0 15px rgba(255, 121, 198, 0.3));
+        }
+
+        #muyu:active {
+            transform: scale(0.92); /* 模拟按压感 */
+        }
+
+        /* 3. 漂浮文字动画：向上升起、变模糊、消失 */
+        .floating-text {
+            position: absolute;
+            color: #ff79c6; /* 你的专属粉色 */
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 121, 198, 0.8);
+            pointer-events: none;
+            animation: moveUp 1s ease-out forwards;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(0); opacity: 1; filter: blur(0px); }
+            100% { transform: translateY(-120px); opacity: 0; filter: blur(6px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <img id="muyu" src="muyu.png" alt="木鱼" onclick="knock()">
+    </div>
+
+    <script>
+        // 4. 你的随机属性池
+        const rewards = [
+            "压力 -1", "焦虑 -1", "功德 +1", 
+            "幸福 +1", "成绩 +1", "工资 +1", "颜值 +1"
+        ];
+
+        function knock() {
+            const body = document.body;
+            const textNode = document.createElement('div');
+            
+            // 随机选取一个结果
+            const result = rewards[Math.floor(Math.random() * rewards.length)];
+            
+            textNode.innerText = result;
+            textNode.className = 'floating-text';
+            
+            // 让文字在木鱼中心上方左右随机偏移一点
+            const randomX = (Math.random() - 0.5) * 60;
+            textNode.style.left = `calc(50% + ${randomX}px)`;
+            textNode.style.top = `40%`;
+
+            body.appendChild(textNode);
+
+            // 1秒后自动清理，保持页面整洁
+            setTimeout(() => {
+                textNode.remove();
+            }, 1000);
+
+            // 手机端震动反馈（如果硬件支持）
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+    </script>
+</body>
+</html>
